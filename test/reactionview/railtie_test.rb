@@ -216,11 +216,36 @@ class ReActionView::RailtieTest < Minitest::Spec
         app.reloader.run!
 
         assert_equal 4, resets
+
+        File.delete(sidecar)
+        app.reloader.run!
+
+        assert_equal 5, resets
       end
     end
   end
 
-  test "skips registering the slot reloader when slots are disabled" do
+  test "watches all configured app/views paths and symbol slot modes" do
+    ReActionView.config.slots = :client
+
+    Dir.mktmpdir("reactionview_reloading_a") do |views_a|
+      Dir.mktmpdir("reactionview_reloading_b") do |views_b|
+        app = FakeApp.new(view_paths: [views_a, views_b])
+        resets = 0
+
+        ReActionView::Slots.stub(:reset_dependencies!, -> { resets += 1 }) do
+          slots_reloading_initializer.run(app)
+
+          File.write(File.join(views_b, "widget.rb"), "class Widget; end")
+          app.reloader.run!
+
+          assert_equal 1, resets
+        end
+      end
+    end
+  end
+
+  test "skips registering the slot reloader when slots are disabled or no view paths exist" do
     ReActionView.config.slots = false
 
     Dir.mktmpdir("reactionview_reloading") do |views_dir|
@@ -231,5 +256,13 @@ class ReActionView::RailtieTest < Minitest::Spec
       assert_empty app.reloaders
       assert_empty app.reloader.callbacks
     end
+
+    ReActionView.config.slots = true
+    empty_app = FakeApp.new(view_paths: [])
+
+    slots_reloading_initializer.run(empty_app)
+
+    assert_empty empty_app.reloaders
+    assert_empty empty_app.reloader.callbacks
   end
 end
