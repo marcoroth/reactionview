@@ -11,7 +11,7 @@ PATH
     reactionview (0.6.1)
       actionview (>= 7.0)
       cruise (>= 0.3.0)
-      herb (>= 0.11.2)
+      herb (>= 0.11.3)
       websocket (~> 1.2)
 
 GEM
@@ -79,14 +79,14 @@ GEM
     drb (2.2.3)
     erb (6.0.7)
     erubi (1.13.1)
-    herb (0.11.2-aarch64-linux-gnu)
-    herb (0.11.2-aarch64-linux-musl)
-    herb (0.11.2-arm-linux-gnu)
-    herb (0.11.2-arm-linux-musl)
-    herb (0.11.2-arm64-darwin)
-    herb (0.11.2-x86_64-darwin)
-    herb (0.11.2-x86_64-linux-gnu)
-    herb (0.11.2-x86_64-linux-musl)
+    herb (0.11.3-aarch64-linux-gnu)
+    herb (0.11.3-aarch64-linux-musl)
+    herb (0.11.3-arm-linux-gnu)
+    herb (0.11.3-arm-linux-musl)
+    herb (0.11.3-arm64-darwin)
+    herb (0.11.3-x86_64-darwin)
+    herb (0.11.3-x86_64-linux-gnu)
+    herb (0.11.3-x86_64-linux-musl)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     io-console (0.8.2)
@@ -190,7 +190,7 @@ PLATFORMS
 DEPENDENCIES
   actionview (~> 8.1.0)
   appraisal
-  herb (= 0.11.2)
+  herb (= 0.11.3)
   maxitest (~> 6.0)
   minitest-difftastic
   minitest-mock
