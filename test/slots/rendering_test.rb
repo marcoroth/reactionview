@@ -234,6 +234,19 @@ class ReActionView::Slots::RenderingTest < Minitest::Spec
     test "leaves a values response alone" do
       assert_equal "{\"a\":1}", page_body(ReActionView::Slots::FORMAT, { a: 1 })
     end
+
+    test "shares one dependencies instance across concurrent lookups" do
+      previous = ReActionView.config.instance_variable_get(:@project_path)
+      ReActionView.config.project_path = @root
+      ReActionView::Slots.reset_dependencies!
+
+      instances = Array.new(4) { Thread.new { ReActionView::Slots.dependencies } }.map(&:value)
+
+      assert_equal 1, instances.map(&:object_id).uniq.size
+    ensure
+      ReActionView.config.project_path = previous
+      ReActionView::Slots.reset_dependencies!
+    end
   end
 
   describe "a raise during a slots re-render" do
