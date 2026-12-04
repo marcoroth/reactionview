@@ -15,6 +15,8 @@ module ReActionView
       reactionview-dev-tools.umd.js
     ].freeze
 
+    SLOT_RELOAD_EXTENSIONS = %w[erb herb rb].freeze
+
     def self.gem_root
       Gem::Specification.find_by_name("reactionview").gem_dir
     end
@@ -103,7 +105,7 @@ module ReActionView
 
       next if views.empty?
 
-      watcher = app.config.file_watcher.new([], views.index_with { %w[erb] }) do
+      watcher = app.config.file_watcher.new([], views.index_with { SLOT_RELOAD_EXTENSIONS }) do
         ReActionView::Slots.reset_dependencies!
       end
 

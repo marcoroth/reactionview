@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require_relative "../test_helper"
+require "active_support/file_update_checker"
+require "tmpdir"
 
 class ReActionView::RailtieTest < Minitest::Spec
   class FakeAssets
@@ -22,10 +24,14 @@ class ReActionView::RailtieTest < Minitest::Spec
   end
 
   class FakeConfig
-    attr_reader :assets
+    FakePath = Struct.new(:existent)
 
-    def initialize(importmap: true)
+    attr_reader :assets, :paths, :file_watcher
+
+    def initialize(importmap: true, view_paths: [])
       @assets = FakeAssets.new
+      @paths = { "app/views" => FakePath.new(view_paths) }
+      @file_watcher = ActiveSupport::FileUpdateChecker
 
       return unless importmap
 
@@ -35,21 +41,41 @@ class ReActionView::RailtieTest < Minitest::Spec
     end
   end
 
-  class FakeApp
-    attr_reader :config
+  class FakeReloader
+    attr_reader :callbacks
 
-    def initialize(importmap: true)
-      @config = FakeConfig.new(importmap: importmap)
+    def initialize
+      @callbacks = []
+    end
+
+    def to_run(&block)
+      @callbacks << block
+    end
+
+    def run!
+      @callbacks.each(&:call)
+    end
+  end
+
+  class FakeApp
+    attr_reader :config, :reloaders, :reloader
+
+    def initialize(importmap: true, view_paths: [])
+      @config = FakeConfig.new(importmap: importmap, view_paths: view_paths)
+      @reloaders = []
+      @reloader = FakeReloader.new
     end
   end
 
   before do
     @previous_debug_mode = ReActionView.config.debug_mode
+    @previous_slots = ReActionView.config.slots
     @app = FakeApp.new
   end
 
   after do
     ReActionView.config.debug_mode = @previous_debug_mode
+    ReActionView.config.slots = @previous_slots
   end
 
   def assets_initializer
@@ -64,6 +90,10 @@ class ReActionView::RailtieTest < Minitest::Spec
 
   def importmap_initializer
     ReActionView::Railtie.initializers.find { |initializer| initializer.name == "reactionview.importmap" }
+  end
+
+  def slots_reloading_initializer
+    ReActionView::Railtie.initializers.find { |initializer| initializer.name == "reactionview.slots.reloading" }
   end
 
   def gem_javascripts_path
@@ -139,5 +169,100 @@ class ReActionView::RailtieTest < Minitest::Spec
     require "herb/dev/server"
 
     assert defined?(::Herb::Dev::Server)
+  end
+
+  test "resets slot dependencies when erb, herb, or sidecar rb files change under app/views" do
+    ReActionView.config.slots = true
+
+    Dir.mktmpdir("reactionview_reloading") do |views_dir|
+      app = FakeApp.new(view_paths: [views_dir])
+      resets = 0
+
+      ReActionView::Slots.stub(:reset_dependencies!, -> { resets += 1 }) do
+        slots_reloading_initializer.run(app)
+
+        assert_equal 1, app.reloaders.size
+
+        app.reloader.run!
+
+        assert_equal 0, resets
+
+        File.write(File.join(views_dir, "notes.txt"), "ignored")
+        app.reloader.run!
+
+        assert_equal 0, resets
+
+        nested = File.join(views_dir, "components")
+        Dir.mkdir(nested)
+        sidecar = File.join(nested, "card.rb")
+        past = Time.now - 5
+        File.write(sidecar, "class Card; end")
+        File.utime(past, past, sidecar)
+        app.reloader.run!
+
+        assert_equal 1, resets
+
+        File.write(sidecar, "class Card; def badge; end; end")
+        app.reloader.run!
+
+        assert_equal 2, resets
+
+        File.write(File.join(nested, "card.html.herb"), "<div></div>")
+        app.reloader.run!
+
+        assert_equal 3, resets
+
+        File.write(File.join(nested, "card.html.erb"), "<div></div>")
+        app.reloader.run!
+
+        assert_equal 4, resets
+
+        File.delete(sidecar)
+        app.reloader.run!
+
+        assert_equal 5, resets
+      end
+    end
+  end
+
+  test "watches all configured app/views paths and symbol slot modes" do
+    ReActionView.config.slots = :client
+
+    Dir.mktmpdir("reactionview_reloading_a") do |views_a|
+      Dir.mktmpdir("reactionview_reloading_b") do |views_b|
+        app = FakeApp.new(view_paths: [views_a, views_b])
+        resets = 0
+
+        ReActionView::Slots.stub(:reset_dependencies!, -> { resets += 1 }) do
+          slots_reloading_initializer.run(app)
+
+          File.write(File.join(views_b, "widget.rb"), "class Widget; end")
+          app.reloader.run!
+
+          assert_equal 1, resets
+        end
+      end
+    end
+  end
+
+  test "skips registering the slot reloader when slots are disabled or no view paths exist" do
+    ReActionView.config.slots = false
+
+    Dir.mktmpdir("reactionview_reloading") do |views_dir|
+      app = FakeApp.new(view_paths: [views_dir])
+
+      slots_reloading_initializer.run(app)
+
+      assert_empty app.reloaders
+      assert_empty app.reloader.callbacks
+    end
+
+    ReActionView.config.slots = true
+    empty_app = FakeApp.new(view_paths: [])
+
+    slots_reloading_initializer.run(empty_app)
+
+    assert_empty empty_app.reloaders
+    assert_empty empty_app.reloader.callbacks
   end
 end
