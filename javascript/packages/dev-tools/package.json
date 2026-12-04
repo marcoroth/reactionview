@@ -1,6 +1,6 @@
 {
   "name": "@reactionview/dev-tools",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Development tools for ReActionView with Herb integration",
   "type": "module",
   "license": "MIT",
