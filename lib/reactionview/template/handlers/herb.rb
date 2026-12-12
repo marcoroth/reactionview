@@ -109,7 +109,7 @@ module ReActionView
           ::Herb::Engine::Slots::SchemaCompiler.call(
             source,
             filename: translate_path_for_editor(path),
-            mode: ::ReActionView.config.slot_mode_for(source),
+            mode: slot_mode(template, source),
             visitors: -> { base_visitors(template, validation_mode: schema_validation_mode) },
             engine: erb_implementation,
             options: { project_path: ::ReActionView.config.project_path, **engine_options }
@@ -210,11 +210,17 @@ module ReActionView
         def slot_visitors(template, source, mark: true)
           return [] unless values_format?(template) || (template.respond_to?(:format) && template.format == :html)
 
-          mode = ::ReActionView.config.slot_mode_for(source)
+          mode = slot_mode(template, source)
 
           return [] unless mode
 
           [::Herb::Engine::Slots::Visitor.new(mode: mode, mark: mark)]
+        end
+
+        def slot_mode(template, source)
+          return ::ReActionView.config.slot_mode_for(source) if local_template?(template)
+
+          ::Herb::Engine::Slots::Visitor.directive_mode(source)
         end
 
         def layout_template?(template)
