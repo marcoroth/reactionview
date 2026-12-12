@@ -29,8 +29,8 @@ module ReActionView
           cssfunc: nil,
         }.freeze
 
-        def self.call(template, source, validation_mode: nil)
-          new.call(template, source, validation_mode: validation_mode)
+        def self.call(template, source, validation_mode: nil, validate_ruby: false)
+          new.call(template, source, validation_mode: validation_mode, validate_ruby: validate_ruby)
         end
 
         def self.compile_for_dependencies(source, path)
@@ -45,7 +45,7 @@ module ReActionView
           new.compile_for_block(source, path, index)
         end
 
-        def call(template, source, validation_mode: nil)
+        def call(template, source, validation_mode: nil, validate_ruby: false)
           mode = validation_mode || ReActionView.config.validation_mode
 
           visitors = base_visitors(template, validation_mode: mode)
@@ -63,6 +63,7 @@ module ReActionView
 
           config[:visitors] = compile_stack(template, validation_mode: mode, slots: slots)
           config.merge!(filename_annotation_options(template))
+          config[:validate_ruby] = true if validate_ruby
 
           erb_implementation.new(source, config).src
         end
