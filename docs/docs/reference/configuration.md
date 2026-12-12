@@ -60,7 +60,7 @@ A template that cannot be parsed never renders, whatever the mode. [Validation O
 
 ## `slots` <Badge type="tip" text="^0.6.0" />
 
-Turns on reactive templates. With slots on, ReActionView registers the `slots` format, adds the `herb_state` helper to controllers and views, and compiles every template with slot markers.
+Turns on reactive templates. With slots on, ReActionView registers the `slots` format, adds the `herb_state` helper to controllers and views, and compiles every template in your application with slot markers.
 
 | Value | Behavior |
 | --- | --- |
@@ -70,6 +70,8 @@ Turns on reactive templates. With slots on, ReActionView registers the `slots` f
 | `:client` | On, and templates without a directive use `client` mode |
 
 A [`herb:slots`](https://herb-tools.dev/language/slots#herb-slots) directive in a template always wins over this setting. Any other value raises an `ArgumentError` at boot.
+
+Templates from gems only get slot markers when they declare a `herb:slots` directive themselves. This setting doesn't apply to them, so turning slots on doesn't change what a gem's templates render. See [Templates from gems](#templates-from-gems) for what counts as one.
 
 **Default**: `false`
 
