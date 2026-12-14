@@ -52,7 +52,7 @@ module ReActionView
 
           config = {
             filename: translate_path_for_editor(template.identifier),
-            project_path: ::ReActionView.config.project_path,
+            project_path: ::ReActionView.config.editor_project_path,
             visitors: visitors,
             **engine_options,
           }
@@ -76,7 +76,7 @@ module ReActionView
           erb_implementation.new(
             source,
             filename: translate_path_for_editor(path),
-            project_path: ::ReActionView.config.project_path,
+            project_path: ::ReActionView.config.editor_project_path,
             visitors: [*base_visitors(template), visitor],
             **engine_options
           ).src
@@ -93,7 +93,7 @@ module ReActionView
           ::Herb::Engine::Slots::DynamicsCompiler.new(
             source,
             filename: translate_path_for_editor(path),
-            project_path: ::ReActionView.config.project_path,
+            project_path: ::ReActionView.config.editor_project_path,
             visitors: base_visitors(template),
             slot_visitor: visitor,
             block: index,
@@ -111,7 +111,7 @@ module ReActionView
             mode: ::ReActionView.config.slot_mode_for(source),
             visitors: -> { base_visitors(template, validation_mode: schema_validation_mode) },
             engine: erb_implementation,
-            options: { project_path: ::ReActionView.config.project_path, **engine_options }
+            options: { project_path: ::ReActionView.config.editor_project_path, **engine_options }
           )
         end
 
@@ -231,11 +231,11 @@ module ReActionView
 
         def translate_path_for_editor(template_path)
           rails_root = Rails.root.to_s
-          project_path = ::ReActionView.config.project_path
+          editor_project_path = ::ReActionView.config.editor_project_path
 
-          return template_path if project_path == rails_root
+          return template_path if editor_project_path == rails_root
 
-          template_path.to_s.sub(rails_root, project_path)
+          template_path.to_s.sub(rails_root, editor_project_path)
         end
 
         def editor_meta_tag

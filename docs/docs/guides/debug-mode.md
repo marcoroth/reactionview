@@ -36,7 +36,7 @@ The dev tools show up as a small Herb badge in the top right corner of the page.
 
 The badge also counts what Herb reported about the page, the [validator findings](/guides/validation-overlays) and, with [runtime instrumentation](/guides/runtime-instrumentation) on, the SQL queries and render times each tag caused. Opening it lists each entry with the source around it and the render stack that led there.
 
-Editor links use `config.project_path`. When your app runs in a container and your editor runs outside it, set it to where `Rails.root` is mounted on your machine, as described in [Custom project path for editor links](/reference/configuration#custom-project-path-for-editor-links).
+Editor links use `config.editor_project_path`. When your app runs in a container and your editor runs outside it, set it to where `Rails.root` is mounted on your machine, as described in [Custom project path for editor links](/reference/configuration#custom-project-path-for-editor-links).
 
 ## Next
 
