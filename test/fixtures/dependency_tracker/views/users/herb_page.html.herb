@@ -1,0 +1,2 @@
+<%= render "users/card" %>
+<%# render "users/ignored" %>

@@ -145,15 +145,31 @@ module ReActionView
       end
     end
 
+    def self.register_dependency_tracker(extension)
+      require "action_view/dependency_tracker"
+
+      tracker = if ActionView.respond_to?(:render_tracker) && ActionView.render_tracker == :ruby
+        ActionView::DependencyTracker::RubyTracker
+      else
+        ActionView::DependencyTracker::ERBTracker
+      end
+
+      ActionView::DependencyTracker.register_tracker extension, tracker
+    end
+
     initializer "reactionview.register_herb_handler" do
       ActiveSupport.on_load(:action_view) do
         ActionView::Template.register_template_handler :herb, ReActionView::Template::Handlers::Herb
+        ReActionView::Railtie.register_dependency_tracker :herb
       end
     end
 
     config.after_initialize do
       ActiveSupport.on_load(:action_view) do
-        ActionView::Template.register_template_handler :erb, ReActionView::Template::Handlers::ERB if ReActionView.config.intercept_erb
+        if ReActionView.config.intercept_erb
+          ActionView::Template.register_template_handler :erb, ReActionView::Template::Handlers::ERB
+          ReActionView::Railtie.register_dependency_tracker :erb
+        end
       end
     end
   end
