@@ -101,10 +101,12 @@ GEM
     loofah (2.25.3)
       crass (~> 1.0.2)
       nokogiri (>= 1.19.5)
-    maxitest (6.2.0)
-      minitest (>= 5.20.0, < 5.28.0)
+    maxitest (7.2.0)
+      minitest (>= 6.0.0, < 6.2.0)
     mini_portile2 (2.8.9)
-    minitest (5.27.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
     minitest-difftastic (0.2.1)
       difftastic (~> 0.6)
     minitest-mock (5.27.0)
@@ -196,7 +198,7 @@ DEPENDENCIES
   actionview (~> 8.1)
   appraisal
   herb (= 0.11.3)
-  maxitest (~> 6.0)
+  maxitest (~> 7.2)
   minitest-difftastic
   minitest-mock
   prism!

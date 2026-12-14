@@ -11,7 +11,7 @@ gem "prism", github: "marcoroth/prism", ref: "4691667e2215831ae855add71d9925c0b8
 gem "actionview", "~> 8.1"
 gem "appraisal"
 # TODO: Move back to `~> 7.0` once `minitest` 6 allows Prism 2, it currently requires `prism ~> 1.5`.
-gem "maxitest", "~> 6.0"
+gem "maxitest", "~> 7.2"
 gem "minitest-difftastic"
 gem "minitest-mock"
 gem "railties", "~> 8.1"
