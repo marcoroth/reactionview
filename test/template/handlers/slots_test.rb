@@ -7,6 +7,7 @@ require "action_controller"
 class ReActionView::SlotsTest < Minitest::Spec
   RAILS_ROOT = "/app"
   VIEW = "/app/app/views/users/show.html.erb"
+  EXTERNAL = "/gems/avo-3.20.0/app/views/avo/home/index.html.erb"
 
   before do
     @previous_slots = ReActionView.config.slots
@@ -105,6 +106,35 @@ class ReActionView::SlotsTest < Minitest::Spec
       error = assert_raises(Herb::Engine::CompilationError) { compile(source) }
 
       assert_match(/cannot run Ruby to pick a branch/, error.message)
+    end
+  end
+
+  test "turning slots on leaves a template from a gem alone" do
+    ReActionView.config.slots = true
+
+    compiled = compile("<p><%= @name %></p>", identifier: EXTERNAL)
+
+    refute_includes compiled, "herb-slot"
+    refute_includes compiled, "herb-region"
+  end
+
+  test "a template from a gem that asks for slots itself gets them" do
+    ReActionView.config.slots = true
+
+    compiled = compile("<%# herb:slots client %>\n<div><% if @admin %><b>secret</b><% end %></div>", identifier: EXTERNAL)
+
+    assert_includes compiled, "herb-region:"
+    assert_includes compiled, "_herb_covered"
+  end
+
+  test "a template from a gem has no slot dependencies unless it asks for slots" do
+    ReActionView.config.slots = true
+
+    source = "<div><% if @admin %><b>secret</b><% end %></div>"
+
+    Rails.stub(:root, Pathname.new(RAILS_ROOT)) do
+      assert_nil ReActionView::Template::Handlers::Herb.compile_for_dependencies(source, EXTERNAL)
+      refute_nil ReActionView::Template::Handlers::Herb.compile_for_dependencies(source, VIEW)
     end
   end
 end
