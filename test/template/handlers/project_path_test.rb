@@ -14,12 +14,12 @@ class ReActionView::ProjectPathTest < Minitest::Spec
     @previous_debug_mode = ReActionView.config.debug_mode
 
     ReActionView.config.debug_mode = true
-    ReActionView.config.project_path = nil
+    ReActionView.config.editor_project_path = nil
   end
 
   after do
     ReActionView.config.debug_mode = @previous_debug_mode
-    ReActionView.config.project_path = nil
+    ReActionView.config.editor_project_path = nil
   end
 
   def compile(source, identifier: VIEW, virtual_path: "users/show")
@@ -37,14 +37,14 @@ class ReActionView::ProjectPathTest < Minitest::Spec
     end
   end
 
-  test "editor path is left alone when project_path is not configured" do
+  test "editor path is left alone when editor_project_path is not configured" do
     compiled = compile("<div>Hello</div>")
 
     assert_includes compiled, %(data-herb-debug-file-full-path="/app/app/views/users/show.html.erb")
   end
 
-  test "editor path is rewritten to the configured project_path" do
-    ReActionView.config.project_path = HOST_PATH
+  test "editor path is rewritten to the configured editor_project_path" do
+    ReActionView.config.editor_project_path = HOST_PATH
 
     compiled = compile("<div>Hello</div>")
 
@@ -52,7 +52,7 @@ class ReActionView::ProjectPathTest < Minitest::Spec
   end
 
   test "relative path stays correct when the editor path is rewritten" do
-    ReActionView.config.project_path = HOST_PATH
+    ReActionView.config.editor_project_path = HOST_PATH
 
     compiled = compile("<div>Hello</div>")
 
@@ -60,7 +60,7 @@ class ReActionView::ProjectPathTest < Minitest::Spec
   end
 
   test "herb-project-path meta tag keeps Rails.root so it matches the herb dev server" do
-    ReActionView.config.project_path = HOST_PATH
+    ReActionView.config.editor_project_path = HOST_PATH
 
     compiled = compile("<html><head></head><body></body></html>", identifier: LAYOUT, virtual_path: "layouts/application")
 
@@ -68,15 +68,15 @@ class ReActionView::ProjectPathTest < Minitest::Spec
     refute_includes compiled, %(<meta name="herb-project-path" content="#{HOST_PATH}">).dump[1..-2]
   end
 
-  test "templates outside Rails.root stay undecorated even when project_path matches them" do
-    ReActionView.config.project_path = HOST_PATH
+  test "templates outside Rails.root stay undecorated even when editor_project_path matches them" do
+    ReActionView.config.editor_project_path = HOST_PATH
 
     compiled = compile("<div>Hello</div>", identifier: "#{HOST_PATH}/app/views/users/show.html.erb")
 
     refute_includes compiled, "data-herb-debug"
   end
 
-  test "compiled output without a configured project_path" do
+  test "compiled output without a configured editor_project_path" do
     Rails.stub(:root, Pathname.new(RAILS_ROOT)) do
       assert_compiled_snapshot(
         "<div><h1>Hello</h1></div>",
@@ -88,8 +88,8 @@ class ReActionView::ProjectPathTest < Minitest::Spec
     end
   end
 
-  test "compiled output with a configured project_path" do
-    ReActionView.config.project_path = HOST_PATH
+  test "compiled output with a configured editor_project_path" do
+    ReActionView.config.editor_project_path = HOST_PATH
 
     Rails.stub(:root, Pathname.new(RAILS_ROOT)) do
       assert_compiled_snapshot(
@@ -102,8 +102,8 @@ class ReActionView::ProjectPathTest < Minitest::Spec
     end
   end
 
-  test "evaluated output with a configured project_path" do
-    ReActionView.config.project_path = HOST_PATH
+  test "evaluated output with a configured editor_project_path" do
+    ReActionView.config.editor_project_path = HOST_PATH
 
     Rails.stub(:root, Pathname.new(RAILS_ROOT)) do
       assert_evaluated_snapshot(
