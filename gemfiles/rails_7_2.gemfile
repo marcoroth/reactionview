@@ -2,8 +2,8 @@
 
 source "https://rubygems.org"
 
-gem "herb", "0.11.3"
-gem "prism", github: "marcoroth/prism", ref: "4691667e2215831ae855add71d9925c0b871a709"
+gem "herb", github: "marcoroth/herb", ref: "4008adb670817728abae6c632ebda534389b557c"
+gem "prism", github: "ruby/prism", tag: "v2.3.0"
 gem "actionview", "~> 7.2.0"
 gem "appraisal"
 gem "maxitest", "~> 6.0"

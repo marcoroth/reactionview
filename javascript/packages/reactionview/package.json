@@ -31,7 +31,7 @@
     }
   },
   "dependencies": {
-    "@herb-tools/client": "0.11.3"
+    "@herb-tools/client": "https://pkg.pr.new/marcoroth/herb/@herb-tools/client@4008adb"
   },
   "devDependencies": {
     "rimraf": "^6.0.1",
