@@ -135,13 +135,13 @@ module ReActionView
 
     def self.boot_dev_server(view_paths: nil)
       embedded = ::Herb::Dev.boot(
-        ReActionView.config.project_path,
+        Rails.root.to_s,
         watch_paths: view_paths,
         logger: ->(message) { Rails.logger.info("[Herb Dev Server] #{message}") }
       )
 
       if embedded
-        $stdout.puts "* Herb Dev Server: ws://localhost:#{embedded.server.port} (embedded)"
+        $stdout.puts "* Herb Dev Server: #{embedded.server.url} (embedded)"
       else
         $stdout.puts "* Herb Dev Server: not started, see the log"
       end

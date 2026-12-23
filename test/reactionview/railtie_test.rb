@@ -109,6 +109,23 @@ class ReActionView::RailtieTest < Minitest::Spec
     ReActionView::Railtie.initializers.find { |initializer| initializer.name == "reactionview.error_page" }
   end
 
+  def boot_dev_server(embedded)
+    require "herb/dev"
+
+    output, = capture_io do
+      ::Herb::Dev.stub(:boot, embedded) { ReActionView::Railtie.boot_dev_server }
+    end
+
+    output
+  end
+
+  def embedded_dev_server(host)
+    require "herb/dev"
+    require "herb/dev/server"
+
+    ::Herb::Dev::Embedded.new(::Herb::Dev::Server.new(host: host, port: 8593), nil, nil, Process.pid)
+  end
+
   def slots_reloading_initializer
     ReActionView::Railtie.initializers.find { |initializer| initializer.name == "reactionview.slots.reloading" }
   end
@@ -205,6 +222,55 @@ class ReActionView::RailtieTest < Minitest::Spec
         assert_equal "/app", options[:project_path].call
       end
     end
+  end
+
+  test "boots the dev server for Rails.root when project_path points somewhere else" do
+    booted = []
+
+    ReActionView.config.stub(:project_path, "/Users/you/myapp") do
+      Rails.stub(:root, Pathname.new("/app")) do
+        boot_dev_server(lambda do |root, **|
+          booted << root
+
+          nil
+        end)
+      end
+    end
+
+    assert_equal ["/app"], booted
+  end
+
+  test "compiles for the dev server like the page when project_path points somewhere else" do
+    source = "<%# herb:slots client %><%# herb:state (count: 0) %><p><%= count %></p>"
+    path = "app/views/users/show.html.erb"
+    executor = Object.new
+
+    def executor.wrap
+      yield
+    end
+
+    ReActionView.config.debug_mode = true
+
+    ReActionView.config.stub(:project_path, "/Users/you/myapp") do
+      Rails.stub(:root, Pathname.new("/app")) do
+        Rails.stub(:application, Struct.new(:executor).new(executor)) do
+          schema = ReActionView::Slots::DevCompiler.new.call(source, path)
+          page = ReActionView::Template::Handlers::Herb.compile_for_schema(source, "/app/#{path}")
+
+          assert_equal path, schema.manifest["file"]
+          assert_equal page.version, schema.version
+        end
+      end
+    end
+  end
+
+  test "prints a localhost address when localhost reaches the dev server" do
+    assert_equal "* Herb Dev Server: ws://localhost:8593 (embedded)\n", boot_dev_server(embedded_dev_server("127.0.0.1"))
+    assert_equal "* Herb Dev Server: ws://localhost:8593 (embedded)\n", boot_dev_server(embedded_dev_server("0.0.0.0"))
+  end
+
+  test "prints the address of a dev server that localhost does not reach" do
+    assert_equal "* Herb Dev Server: ws://192.168.1.20:8593 (embedded)\n", boot_dev_server(embedded_dev_server("192.168.1.20"))
   end
 
   test "resets slot dependencies when erb, herb, or sidecar rb files change under app/views" do
