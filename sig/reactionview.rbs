@@ -1,3 +1,13 @@
 module ReActionView
   VERSION: String
+
+  class Config
+    attr_writer editor_project_path: String?
+
+    def editor_project_path: () -> String
+
+    def project_path: () -> String
+
+    def project_path=: (String? path) -> String?
+  end
 end

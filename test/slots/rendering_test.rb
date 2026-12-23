@@ -190,13 +190,12 @@ class ReActionView::Slots::RenderingTest < Minitest::Spec
       lookup = ActionView::LookupContext.new([ReActionView::Slots::Resolver.new(@root), ActionView::FileSystemResolver.new(@root)])
       lookup.formats = [:html]
 
-      previous = ReActionView.config.instance_variable_get(:@project_path)
-      ReActionView.config.project_path = @root
       ReActionView::Slots.reset_dependencies!
 
-      Rendering.new(lookup, format).render_to_body(body: body, template: "users/show")
+      Rails.stub(:root, Pathname.new(@root)) do
+        Rendering.new(lookup, format).render_to_body(body: body, template: "users/show")
+      end
     ensure
-      ReActionView.config.project_path = previous
       ReActionView::Slots.reset_dependencies!
     end
 

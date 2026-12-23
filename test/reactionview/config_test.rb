@@ -74,30 +74,49 @@ class ReActionView::ConfigTest < Minitest::Spec
     refute_predicate config, :dev_server_enabled?
   end
 
-  test "project_path defaults to Rails.root" do
+  test "editor_project_path defaults to Rails.root" do
     config = ReActionView::Config.new
 
     Rails.stub(:root, Pathname.new("/app")) do
-      assert_equal "/app", config.project_path
+      assert_equal "/app", config.editor_project_path
     end
   end
 
-  test "project_path returns the configured value" do
+  test "editor_project_path returns the configured value" do
     config = ReActionView::Config.new
-    config.project_path = "/Users/you/myapp"
+    config.editor_project_path = "/Users/you/myapp"
 
     Rails.stub(:root, Pathname.new("/app")) do
+      assert_equal "/Users/you/myapp", config.editor_project_path
+    end
+  end
+
+  test "editor_project_path falls back to Rails.root when reset to nil" do
+    config = ReActionView::Config.new
+    config.editor_project_path = "/Users/you/myapp"
+    config.editor_project_path = nil
+
+    Rails.stub(:root, Pathname.new("/app")) do
+      assert_equal "/app", config.editor_project_path
+    end
+  end
+
+  test "project_path= is a deprecated alias for editor_project_path=" do
+    config = ReActionView::Config.new
+
+    assert_deprecated(/config.project_path=. is deprecated/, ReActionView.deprecator) do
+      config.project_path = "/Users/you/myapp"
+    end
+
+    assert_equal "/Users/you/myapp", config.editor_project_path
+  end
+
+  test "project_path is a deprecated alias for editor_project_path" do
+    config = ReActionView::Config.new
+    config.editor_project_path = "/Users/you/myapp"
+
+    assert_deprecated(/config.project_path. is deprecated/, ReActionView.deprecator) do
       assert_equal "/Users/you/myapp", config.project_path
-    end
-  end
-
-  test "project_path falls back to Rails.root when reset to nil" do
-    config = ReActionView::Config.new
-    config.project_path = "/Users/you/myapp"
-    config.project_path = nil
-
-    Rails.stub(:root, Pathname.new("/app")) do
-      assert_equal "/app", config.project_path
     end
   end
 
