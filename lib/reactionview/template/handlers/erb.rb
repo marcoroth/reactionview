@@ -20,7 +20,9 @@ module ReActionView
           return super unless intercept_template?(template)
 
           ::ReActionView::Template::Handlers::Herb.call(
-            template, source, validation_mode: herb_validation_mode(template)
+            template, source,
+            validation_mode: herb_validation_mode(template),
+            validate_ruby: fall_back_to_erb?(template)
           )
         rescue ::Herb::Engine::CompilationError, StandardError => e
           raise unless fall_back_to_erb?(template)

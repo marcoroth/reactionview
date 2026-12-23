@@ -29,8 +29,8 @@ module ReActionView
           cssfunc: nil,
         }.freeze
 
-        def self.call(template, source, validation_mode: nil)
-          new.call(template, source, validation_mode: validation_mode)
+        def self.call(template, source, validation_mode: nil, validate_ruby: false)
+          new.call(template, source, validation_mode: validation_mode, validate_ruby: validate_ruby)
         end
 
         def self.compile_for_dependencies(source, path)
@@ -45,7 +45,7 @@ module ReActionView
           new.compile_for_block(source, path, index)
         end
 
-        def call(template, source, validation_mode: nil)
+        def call(template, source, validation_mode: nil, validate_ruby: false)
           mode = validation_mode || ReActionView.config.validation_mode
 
           visitors = base_visitors(template, validation_mode: mode)
@@ -63,6 +63,7 @@ module ReActionView
 
           config[:visitors] = compile_stack(template, validation_mode: mode, slots: slots)
           config.merge!(filename_annotation_options(template))
+          config[:validate_ruby] = true if validate_ruby
 
           erb_implementation.new(source, config).src
         end
@@ -108,7 +109,7 @@ module ReActionView
           ::Herb::Engine::Slots::SchemaCompiler.call(
             source,
             filename: translate_path_for_editor(path),
-            mode: ::ReActionView.config.slot_mode_for(source),
+            mode: slot_mode(template, source),
             visitors: -> { base_visitors(template, validation_mode: schema_validation_mode) },
             engine: erb_implementation,
             options: { project_path: ::ReActionView.config.project_path, **engine_options }
@@ -209,11 +210,17 @@ module ReActionView
         def slot_visitors(template, source, mark: true)
           return [] unless values_format?(template) || (template.respond_to?(:format) && template.format == :html)
 
-          mode = ::ReActionView.config.slot_mode_for(source)
+          mode = slot_mode(template, source)
 
           return [] unless mode
 
           [::Herb::Engine::Slots::Visitor.new(mode: mode, mark: mark)]
+        end
+
+        def slot_mode(template, source)
+          return ::ReActionView.config.slot_mode_for(source) if local_template?(template)
+
+          ::Herb::Engine::Slots::Visitor.directive_mode(source)
         end
 
         def layout_template?(template)

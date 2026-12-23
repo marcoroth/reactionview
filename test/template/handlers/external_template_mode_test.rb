@@ -249,4 +249,38 @@ class ReActionView::ExternalTemplateModeTest < Minitest::Spec
   ensure
     ReActionView.config.validation_mode = nil
   end
+
+  def with_invalid_ruby_output
+    previous = ReActionView::Template::Handlers::Herb.erb_implementation
+
+    ReActionView::Template::Handlers::Herb.erb_implementation = Class.new(previous) do
+      def initialize(input, properties = {})
+        super(input, properties.merge(postamble: "end; @output_buffer"))
+      end
+    end
+
+    yield
+  ensure
+    ReActionView::Template::Handlers::Herb.erb_implementation = previous
+  end
+
+  test ":fallback falls back to ERB when Herb compiles an external template to invalid Ruby" do
+    ReActionView.config.external_template_mode = :fallback
+
+    compiled = with_invalid_ruby_output { compile(VALID, EXTERNAL) }
+
+    assert_equal erubi_compile(VALID, EXTERNAL), compiled
+    assert_includes @log.string, EXTERNAL
+    assert_includes @log.string, "falling back to"
+  end
+
+  test ":compile leaves invalid Ruby from an external template for Action View to report" do
+    ReActionView.config.external_template_mode = :compile
+
+    compiled = with_invalid_ruby_output { compile(VALID, EXTERNAL) }
+
+    refute_equal erubi_compile(VALID, EXTERNAL), compiled
+    assert_raises(SyntaxError) { RubyVM::InstructionSequence.compile(compiled) }
+    assert_empty @log.string
+  end
 end
