@@ -254,6 +254,14 @@ module ReActionView
           %(<meta name="herb-dev-server-port" content="#{port}">)
         end
 
+        def dev_server_url_meta_tag
+          url = ::ReActionView.config.dev_server_url
+
+          return if url.blank?
+
+          %(<meta name="herb-dev-server-url" content="#{::ERB::Util.html_escape(url)}">)
+        end
+
         def reactionview_dev_tools_markup(template)
           return nil unless layout_template?(template)
           return nil unless local_template?(template)
@@ -263,6 +271,7 @@ module ReActionView
             <meta name="herb-debug-mode" content="true">
             <meta name="herb-project-path" content="#{Rails.root}">
             #{dev_server_port_meta_tag}
+            #{dev_server_url_meta_tag}
             #{editor_meta_tag}
 
             #{ActionController::Base.new.view_context.javascript_include_tag "reactionview-dev-tools.umd.js", defer: true}
@@ -276,6 +285,7 @@ module ReActionView
           <<~HTML
             <meta name="herb-project-path" content="#{Rails.root}">
             #{dev_server_port_meta_tag}
+            #{dev_server_url_meta_tag}
           HTML
         end
 

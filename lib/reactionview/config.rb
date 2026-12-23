@@ -15,6 +15,7 @@ module ReActionView
 
     attr_writer :dev_server
     attr_writer :dev_server_port
+    attr_writer :dev_server_url
     attr_writer :project_path
     attr_writer :validation_mode
 
@@ -23,6 +24,7 @@ module ReActionView
       @debug_mode = nil
       @dev_server = nil
       @dev_server_port = nil
+      @dev_server_url = nil
       @external_template_mode = nil
       @engine = nil
       @project_path = nil
@@ -161,6 +163,16 @@ module ReActionView
       require "herb/dev/server_entry"
 
       ::Herb::Dev::ServerEntry.port_for(Rails.root.to_s)
+    end
+
+    def dev_server_url
+      return @dev_server_url if @dev_server_url
+      return nil if @dev_server_port
+      return nil unless development?
+
+      require "herb/dev/server_entry"
+
+      ::Herb::Dev::ServerEntry.non_localhost_url_for(Rails.root.to_s)
     end
   end
 

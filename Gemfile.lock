@@ -1,9 +1,24 @@
 GIT
-  remote: https://github.com/marcoroth/prism.git
-  revision: 4691667e2215831ae855add71d9925c0b871a709
-  ref: 4691667e2215831ae855add71d9925c0b871a709
+  remote: https://github.com/marcoroth/herb.git
+  revision: 4008adb670817728abae6c632ebda534389b557c
+  ref: 4008adb670817728abae6c632ebda534389b557c
   specs:
-    prism (2.1.0)
+    herb (0.11.3)
+    herb (0.11.3-aarch64-linux-gnu)
+    herb (0.11.3-aarch64-linux-musl)
+    herb (0.11.3-arm-linux-gnu)
+    herb (0.11.3-arm-linux-musl)
+    herb (0.11.3-arm64-darwin)
+    herb (0.11.3-x86_64-darwin)
+    herb (0.11.3-x86_64-linux-gnu)
+    herb (0.11.3-x86_64-linux-musl)
+
+GIT
+  remote: https://github.com/ruby/prism.git
+  revision: fd3f7b8823254d842559e3e073fbb22742052b73
+  tag: v2.3.0
+  specs:
+    prism (2.3.0)
 
 PATH
   remote: .
@@ -79,15 +94,6 @@ GEM
     drb (2.2.3)
     erb (6.0.7)
     erubi (1.13.1)
-    herb (0.11.3)
-    herb (0.11.3-aarch64-linux-gnu)
-    herb (0.11.3-aarch64-linux-musl)
-    herb (0.11.3-arm-linux-gnu)
-    herb (0.11.3-arm-linux-musl)
-    herb (0.11.3-arm64-darwin)
-    herb (0.11.3-x86_64-darwin)
-    herb (0.11.3-x86_64-linux-gnu)
-    herb (0.11.3-x86_64-linux-musl)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     io-console (0.9.5)
@@ -103,16 +109,12 @@ GEM
       nokogiri (>= 1.19.5)
     maxitest (7.2.0)
       minitest (>= 6.0.0, < 6.2.0)
-    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
     minitest-difftastic (0.2.1)
       difftastic (~> 0.6)
     minitest-mock (5.27.0)
-    nokogiri (1.19.7)
-      mini_portile2 (~> 2.8.2)
-      racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-musl)
@@ -197,7 +199,7 @@ PLATFORMS
 DEPENDENCIES
   actionview (~> 8.1)
   appraisal
-  herb (= 0.11.3)
+  herb!
   maxitest (~> 7.2)
   minitest-difftastic
   minitest-mock

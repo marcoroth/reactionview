@@ -22,6 +22,7 @@ end
 | [`slots`](#slots) | `false` | Reactive templates, and the default slot mode |
 | [`dev_server`](#dev-server) | on in development | Whether the Herb dev server starts with Rails |
 | [`dev_server_port`](#dev-server-port) | chosen per project | The port the dev tools connect to |
+| [`dev_server_url`](#dev-server-url) | detected when needed | The full URL the dev tools connect to |
 | [`project_path`](#custom-project-path-for-editor-links) | `Rails.root` | Where editor links point |
 | [`external_template_mode`](#templates-from-gems) | `:fallback` | How templates from gems are compiled |
 | [`instrumentation`](/guides/runtime-instrumentation) | on in development | Per-tag SQL, render time and translation measurements |
@@ -84,6 +85,24 @@ With `slots` on in development, ReActionView starts the Herb dev server inside y
 The port the dev tools connect to. Herb picks one per project, so two applications on the same machine do not collide. Set it when you need a fixed port, for example to forward it out of a container.
 
 **Default**: chosen from the project path in development, unset elsewhere.
+
+## `dev_server_url`
+
+The full URL the dev tools connect to. You usually do not need to set it. When the Herb dev server listens on one specific address, for example with `HERB_DEV_HOST=192.168.1.20`, ReActionView detects its URL. In every other case the dev tools connect to `localhost`.
+
+Set it when the browser reaches the dev server through another address. Behind a reverse proxy that serves your app over HTTPS, it can hold a `wss://` URL:
+
+:::code-group
+```ruby [config/initializers/reactionview.rb]
+ReActionView.configure do |config|
+  config.dev_server_url = "wss://dev.example.com/__herb"
+end
+```
+:::
+
+This option takes precedence over [`dev_server_port`](#dev-server-port). When you set only `dev_server_port`, ReActionView does not detect a URL, and the dev tools connect to that port on `localhost`.
+
+**Default**: detected in development when the dev server cannot be reached through `localhost`, unset otherwise.
 
 ## Custom project path for editor links <Badge type="info" text="^0.4.0" />
 
