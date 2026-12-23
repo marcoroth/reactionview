@@ -136,7 +136,95 @@ class ReActionView::ConfigTest < Minitest::Spec
     end
   end
 
+  test "dev_server_url is nil outside of development" do
+    config = ReActionView::Config.new
+
+    def config.development?
+      false
+    end
+
+    with_detected_dev_server_url("ws://192.168.1.20:8592") do |calls|
+      assert_nil config.dev_server_url
+      assert_empty calls
+    end
+  end
+
+  test "explicit dev_server_url is used without consulting Herb" do
+    config = ReActionView::Config.new
+
+    def config.development?
+      raise "should not be called"
+    end
+
+    config.dev_server_url = "wss://dev.example.com/__herb"
+
+    assert_equal "wss://dev.example.com/__herb", config.dev_server_url
+  end
+
+  test "explicit dev_server_url is used next to an explicit dev_server_port" do
+    config = ReActionView::Config.new
+    config.dev_server_port = 1234
+    config.dev_server_url = "wss://dev.example.com/__herb"
+
+    assert_equal "wss://dev.example.com/__herb", config.dev_server_url
+  end
+
+  test "dev_server_url is not detected when dev_server_port is explicit" do
+    config = ReActionView::Config.new
+
+    def config.development?
+      true
+    end
+
+    config.dev_server_port = 1234
+
+    with_detected_dev_server_url("ws://192.168.1.20:8592") do |calls|
+      assert_nil config.dev_server_url
+      assert_empty calls
+    end
+  end
+
+  test "dev_server_url is detected from Herb in development" do
+    config = ReActionView::Config.new
+
+    def config.development?
+      true
+    end
+
+    with_detected_dev_server_url("ws://192.168.1.20:8592") do |calls|
+      assert_equal "ws://192.168.1.20:8592", config.dev_server_url
+      assert_equal [Rails.root.to_s], calls
+    end
+  end
+
+  test "dev_server_url is nil in development when localhost reaches the server" do
+    config = ReActionView::Config.new
+
+    def config.development?
+      true
+    end
+
+    with_detected_dev_server_url(nil) do |calls|
+      assert_nil config.dev_server_url
+      assert_equal [Rails.root.to_s], calls
+    end
+  end
+
   private
+
+  def with_detected_dev_server_url(url)
+    require "herb/dev/server_entry"
+
+    calls = []
+
+    detect = lambda do |project_path = nil|
+      calls << project_path
+
+      url
+    end
+
+    ::Herb::Dev::ServerEntry.stub(:non_localhost_url_for, detect) { yield calls }
+  end
 
   def with_detected_dev_server_port(port)
     require "herb/dev/server_entry"

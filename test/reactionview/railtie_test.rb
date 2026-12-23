@@ -57,11 +57,24 @@ class ReActionView::RailtieTest < Minitest::Spec
     end
   end
 
+  class FakeMiddleware
+    attr_reader :used
+
+    def initialize
+      @used = []
+    end
+
+    def use(middleware, **options)
+      @used << [middleware, options]
+    end
+  end
+
   class FakeApp
-    attr_reader :config, :reloaders, :reloader
+    attr_reader :config, :middleware, :reloaders, :reloader
 
     def initialize(importmap: true, view_paths: [])
       @config = FakeConfig.new(importmap: importmap, view_paths: view_paths)
+      @middleware = FakeMiddleware.new
       @reloaders = []
       @reloader = FakeReloader.new
     end
@@ -90,6 +103,10 @@ class ReActionView::RailtieTest < Minitest::Spec
 
   def importmap_initializer
     ReActionView::Railtie.initializers.find { |initializer| initializer.name == "reactionview.importmap" }
+  end
+
+  def error_page_initializer
+    ReActionView::Railtie.initializers.find { |initializer| initializer.name == "reactionview.error_page" }
   end
 
   def slots_reloading_initializer
@@ -169,6 +186,25 @@ class ReActionView::RailtieTest < Minitest::Spec
     require "herb/dev/server"
 
     assert defined?(::Herb::Dev::Server)
+  end
+
+  test "tells the error page where the dev server is and which project it belongs to" do
+    ReActionView.config.stub(:development?, true) { error_page_initializer.run(@app) }
+
+    middleware, options = @app.middleware.used.first
+
+    assert_equal ::Herb::Engine::Runtime::ErrorPage, middleware
+    assert_kind_of middleware, middleware.new(->(_env) {}, **options)
+
+    ReActionView.config.stub(:dev_server_url, "ws://192.168.1.20:8592") do
+      assert_equal "ws://192.168.1.20:8592", options[:dev_server_url].call
+    end
+
+    ReActionView.config.stub(:project_path, "/Users/you/myapp") do
+      Rails.stub(:root, Pathname.new("/app")) do
+        assert_equal "/app", options[:project_path].call
+      end
+    end
   end
 
   test "resets slot dependencies when erb, herb, or sidecar rb files change under app/views" do

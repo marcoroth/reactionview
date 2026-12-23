@@ -92,4 +92,67 @@ class ReActionView::DevToolsMarkupTest < Minitest::Spec
     refute_includes compiled, DISMISS_HINT
     refute_includes compiled, "herb-debug-mode"
   end
+
+  test "names the dev server URL after the port when debug mode is on" do
+    ReActionView.config.debug_mode = true
+
+    compiled = compile_with_dev_server(port: 8592, url: "ws://192.168.1.20:8592")
+
+    assert_markup compiled, %(<meta name="herb-dev-server-port" content="8592">\n<meta name="herb-dev-server-url" content="ws://192.168.1.20:8592">)
+  end
+
+  test "names the dev server URL after the port when only slots are on" do
+    compiled = with_slots_only { compile_with_dev_server(port: 8592, url: "ws://192.168.1.20:8592") }
+
+    refute_includes compiled, "herb-debug-mode"
+    assert_markup compiled, %(<meta name="herb-dev-server-port" content="8592">\n<meta name="herb-dev-server-url" content="ws://192.168.1.20:8592">)
+  end
+
+  test "does not name a dev server URL when there is none" do
+    ReActionView.config.debug_mode = true
+
+    [nil, ""].each do |url|
+      compiled = compile_with_dev_server(port: 8592, url: url)
+
+      assert_includes compiled, "herb-dev-server-port"
+      refute_includes compiled, "herb-dev-server-url"
+    end
+  end
+
+  test "does not name a dev server URL when there is none and only slots are on" do
+    compiled = with_slots_only { compile_with_dev_server(port: 8592, url: nil) }
+
+    assert_includes compiled, "herb-dev-server-port"
+    refute_includes compiled, "herb-dev-server-url"
+  end
+
+  test "escapes the dev server URL" do
+    ReActionView.config.debug_mode = true
+
+    compiled = compile_with_dev_server(port: nil, url: %(wss://dev.example.com/?a=1&b="><script>))
+
+    assert_markup compiled, %(<meta name="herb-dev-server-url" content="wss://dev.example.com/?a=1&amp;b=&quot;&gt;&lt;script&gt;">)
+  end
+
+  private
+
+  def assert_markup(compiled, markup)
+    assert_includes compiled, markup.dump[1...-1]
+  end
+
+  def compile_with_dev_server(port:, url:)
+    ReActionView.config.stub(:dev_server_port, port) do
+      ReActionView.config.stub(:dev_server_url, url) { compile }
+    end
+  end
+
+  def with_slots_only(&)
+    previous_slots = ReActionView.config.slots
+
+    ReActionView.config.debug_mode = false
+    ReActionView.config.slots = true
+    ReActionView.config.stub(:development?, true, &)
+  ensure
+    ReActionView.config.slots = previous_slots
+  end
 end

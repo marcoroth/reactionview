@@ -71,7 +71,9 @@ module ReActionView
       app.middleware.use(
         ::Herb::Engine::Runtime::ErrorPage,
         dev_tools: -> { ReActionView::Railtie.dev_tools_module_path },
-        dev_server_port: -> { ReActionView.config.dev_server_port }
+        dev_server_port: -> { ReActionView.config.dev_server_port },
+        dev_server_url: -> { ReActionView.config.dev_server_url },
+        project_path: -> { Rails.root.to_s }
       )
     end
 
