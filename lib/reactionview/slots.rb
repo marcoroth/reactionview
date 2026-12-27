@@ -6,21 +6,28 @@ module ReActionView
     MIME_TYPE = "application/vnd.herb.slots+json" #: String
     REGION_MARKER = "herb-region:" #: String
 
+    @dependencies_lock = ::Mutex.new
+    @block_programs_lock = ::Mutex.new
+
     #: () -> untyped
     def self.dependencies
-      root = ReActionView.config.project_path
+      @dependencies_lock.synchronize do
+        root = ReActionView.config.project_path
 
-      @dependencies = nil if @root != root
-      @root = root
-      @dependencies ||= ::Herb::Engine::Slots::Dependencies.new(
-        root,
-        compile: ->(source, path) { ReActionView::Template::Handlers::Herb.compile_for_dependencies(source, path) }
-      )
+        @dependencies = nil if @root != root
+        @root = root
+        @dependencies ||= ::Herb::Engine::Slots::Dependencies.new(
+          root,
+          compile: ->(source, path) { ReActionView::Template::Handlers::Herb.compile_for_dependencies(source, path) }
+        )
+      end
     end
 
     #: () -> void
     def self.reset_dependencies!
-      @dependencies = nil
+      @dependencies_lock.synchronize do
+        @dependencies = nil
+      end
     end
 
     #: (String, Integer) -> String?
@@ -28,7 +35,7 @@ module ReActionView
       mtime = ::File.mtime(path)
       key = [path, index, mtime]
 
-      (@block_programs_lock ||= ::Mutex.new).synchronize do
+      @block_programs_lock.synchronize do
         programs = (@block_programs ||= {})
         programs.clear if programs.size > 128 && !programs.key?(key)
         programs[key] ||= ReActionView::Template::Handlers::Herb.compile_for_block(::File.read(path), path, index)
