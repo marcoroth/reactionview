@@ -4,9 +4,8 @@ source "https://rubygems.org"
 
 gemspec
 
-gem "herb", "0.11.3"
-# TODO: Move back to a `ruby/prism` release tag once a Prism release includes ruby/prism#4334. This is `v2.1.0` plus that pull request.
-gem "prism", github: "marcoroth/prism", ref: "4691667e2215831ae855add71d9925c0b871a709"
+gem "herb", "0.12.0"
+gem "prism", "2.3.0"
 
 gem "actionview", "~> 8.1"
 gem "appraisal"

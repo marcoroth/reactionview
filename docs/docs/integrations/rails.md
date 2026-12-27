@@ -1,6 +1,6 @@
 # Rails Integration
 
-ReActionView supports Rails 7.0 through 8.2 on Ruby 3.2 or newer. It plugs into Action View as a template handler and changes nothing else about how Rails renders.
+ReActionView supports Rails 7.0 through 8.2 on Ruby 3.3 or newer. It plugs into Action View as a template handler and changes nothing else about how Rails renders.
 
 Rails 8.2 brings Herb to Rails on its own. ReActionView is what makes your existing HTML+ERB templates reactive, and it adds the validators, the overlays, the dev tools and the instrumentation on top.
 

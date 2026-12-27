@@ -50,52 +50,52 @@
   resolved "https://registry.yarnpkg.com/@docsearch/sidepanel-js/-/sidepanel-js-4.7.0.tgz#d767ca71f72c4673db87229f64634786a255bb08"
   integrity sha512-A8r34jCU8kcIk2viECEn2msA28ojUF1BLi/3v5OWWc5G2N3jOuuumBXoeYjfr8dA0UxgFSy5R2bt12dnFJQSyA==
 
-"@herb-tools/browser@0.11.3":
-  version "0.11.3"
-  resolved "https://registry.yarnpkg.com/@herb-tools/browser/-/browser-0.11.3.tgz#7c8710eb6556b100d8cea0ebd73e787c2f3f4c6a"
-  integrity sha512-qNVUqcJWXeEil+kiu75FwYHQF2LJCUEjABhtiC9Wj26qRtacU7N5HSrcWRT9EcVMrffTPY/MckiyvdAPtCiW0w==
+"@herb-tools/browser@0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@herb-tools/browser/-/browser-0.12.0.tgz#36c2bcc62d285e9c9b8af6aca8eb640e7ae95de4"
+  integrity sha512-BDJIN+MBYapoVDOs+gd0HQh1iuA7VnxDRL6UEaWzYJ2R8ZX/UNxqjl9TcXEjkpaMBXITsOrcbsaxJhpxkbDTyg==
   dependencies:
-    "@herb-tools/core" "0.11.3"
-    "@ruby/prism" "2.1.0"
+    "@herb-tools/core" "0.12.0"
+    "@ruby/prism" "2.3.0"
 
-"@herb-tools/client@0.11.3":
-  version "0.11.3"
-  resolved "https://registry.yarnpkg.com/@herb-tools/client/-/client-0.11.3.tgz#15d6d6e800ef474071d8762555d4b5c6a5b4104d"
-  integrity sha512-LSEYGMOMG6UqTEkO8bfBbIk5flDZKSHJN+D3698/UF/FxJr2Ye3Hazd+FQlMEnV3x47dXNYDLHwN8vMfYYzdew==
+"@herb-tools/client@0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@herb-tools/client/-/client-0.12.0.tgz#1f1ab710dec1b79172f94d39f1c660e2ab6ea85a"
+  integrity sha512-V9VaO/etO9oh3gHd0YUpjJKEJY4dJkSy0RkD2KcKaKUtwguWXSYrUid/LY+Jys1JZuLDEIy/w/KytEyIWDO1cQ==
 
-"@herb-tools/core@0.11.3":
-  version "0.11.3"
-  resolved "https://registry.yarnpkg.com/@herb-tools/core/-/core-0.11.3.tgz#e168912ee696b0c283e7ed2c79ab363268c667aa"
-  integrity sha512-2TOeWikojgu+PuP3eM51xHy9jUsmG6dUsq2vAWm4W73kq8FcLyhMJVthI3SQyteO3QAJSZLr5CnpKlQx2a2Oxg==
+"@herb-tools/core@0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@herb-tools/core/-/core-0.12.0.tgz#5fde2cc4607023dfca04bb93bb9a8645c1576040"
+  integrity sha512-y4SHiSenQgzE7BXtZbDDUSabsfUlpqlqhTrbZKHkbsYpFO7do8aXgiEnaW734ADGjr2+3OhxOPV6yGoY4UlDOA==
   dependencies:
-    "@ruby/prism" "2.1.0"
+    "@ruby/prism" "2.3.0"
 
-"@herb-tools/dev-tools@0.11.3":
-  version "0.11.3"
-  resolved "https://registry.yarnpkg.com/@herb-tools/dev-tools/-/dev-tools-0.11.3.tgz#764d3acfdbf9f96d206d63ffd6953ef0e9c0316b"
-  integrity sha512-LBlRPrhZlrEYYg7VXOY26oNRAuw95WI78IEmF3qVPnTF+xUT1Z7aFRtrWF+VeQ+/dvFt/gjUHwhRN/qzKTMyOg==
+"@herb-tools/dev-tools@0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@herb-tools/dev-tools/-/dev-tools-0.12.0.tgz#b906030a8215fe2af46fe1bde1c92bfb519ad6ac"
+  integrity sha512-2etJL/rGqlEIFE3u+xs6nSnZq/xEs7teCpk84isIzoGBUaAiaMlyIigl8s2Dh1oNlp0FJ9zsZLSylHGu6pZNEA==
   dependencies:
-    "@herb-tools/browser" "0.11.3"
-    "@herb-tools/client" "0.11.3"
-    "@herb-tools/core" "0.11.3"
-    "@herb-tools/highlighter" "0.11.3"
+    "@herb-tools/browser" "0.12.0"
+    "@herb-tools/client" "0.12.0"
+    "@herb-tools/core" "0.12.0"
+    "@herb-tools/highlighter" "0.12.0"
 
-"@herb-tools/highlighter@0.11.3":
-  version "0.11.3"
-  resolved "https://registry.yarnpkg.com/@herb-tools/highlighter/-/highlighter-0.11.3.tgz#ee6a8e38484e851d8f91371fa323f35ba3ce2fcd"
-  integrity sha512-iW/zieZ5Y4ch9inP/fTTfTZlv2Qgmy5Q5LRfZsPXtJhs3NEE07pz5sB5qcQLA1MDBoe/QbTsvQgifO7EtrEwtA==
+"@herb-tools/highlighter@0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@herb-tools/highlighter/-/highlighter-0.12.0.tgz#2c073adb6b108785932cf795334143cdd1c7291c"
+  integrity sha512-WPnq73PpRRbzk5gQxJ2CHfy7ikrmSSRmY9liOOKmwY7WgVRaxOuSaYBFfCKMrSBtt8QqrVKS4I1+O0GDRyIO1w==
   dependencies:
-    "@herb-tools/core" "0.11.3"
-    "@herb-tools/node-wasm" "0.11.3"
+    "@herb-tools/core" "0.12.0"
+    "@herb-tools/node-wasm" "0.12.0"
     ansi_up "^6.0.6"
 
-"@herb-tools/node-wasm@0.11.3":
-  version "0.11.3"
-  resolved "https://registry.yarnpkg.com/@herb-tools/node-wasm/-/node-wasm-0.11.3.tgz#080909d14c456ccde6aeb2542856f4f7eb1e35ae"
-  integrity sha512-ouCtSuhteHjyzERHzZwMhwSIW8xD/5VtidR1MUYWTHGMMk1F6cd2x6f9UGpeYRlUJ70qTcXa+37HRU7NPdj5eg==
+"@herb-tools/node-wasm@0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@herb-tools/node-wasm/-/node-wasm-0.12.0.tgz#8cdbfda0926f2828f1141df58394bc5274387670"
+  integrity sha512-K95ZgVdxSqm7ODpwkc6ucIuagOA4ABAGpDZuMSR4o3dJWhbP1ol/qwimcccL/yaWcK7+R3FGEXCHeK+qe6D8cw==
   dependencies:
-    "@herb-tools/core" "0.11.3"
-    "@ruby/prism" "2.1.0"
+    "@herb-tools/core" "0.12.0"
+    "@ruby/prism" "2.3.0"
 
 "@iconify-json/logos@^1.2.11":
   version "1.2.14"
@@ -309,10 +309,10 @@
   resolved "https://registry.yarnpkg.com/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz#e3fcee093fbb5ce765e1ad088ff4de2889f6f9be"
   integrity sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==
 
-"@ruby/prism@2.1.0":
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/@ruby/prism/-/prism-2.1.0.tgz#c0467673a4537071d0108709fdd3a4912af49c75"
-  integrity sha512-+lMGoxR5YQ8HEX7e2EuLn4H9GBpaDIrIkwtaAdTo/+lhzCxijAOhjrNBMFJtFr+DhbX+32CrA+j0R/WsLYrefw==
+"@ruby/prism@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@ruby/prism/-/prism-2.3.0.tgz#56ecd5abb206ab96437fbab77a3e760f65e8f577"
+  integrity sha512-seanWlDKXgShFONicQqOF0lz5uOrSaGTx4AYTClsFJOk4uNPy2H1qVZdWtJ09P0+f48RD2N3Jll84tXPZI0Ppw==
 
 "@shikijs/core@4.4.3":
   version "4.4.3"

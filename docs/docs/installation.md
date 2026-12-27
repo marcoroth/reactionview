@@ -1,6 +1,6 @@
 # Setup
 
-ReActionView needs Ruby 3.2 or newer and Rails 7.0 or newer. It installs the `herb` gem as a dependency.
+ReActionView needs Ruby 3.3 or newer and Rails 7.0 or newer. It installs the `herb` gem as a dependency.
 
 ## Step 1: Install the gem
 

@@ -54,7 +54,6 @@ jobs:
     strategy:
       matrix:
         ruby:
-          - '3.2'
           - '3.3'
           - '3.4'
           - '4.0'
@@ -65,9 +64,6 @@ jobs:
           - rails_8_0
           - rails_8_1
           - rails_8_2
-        exclude:
-          - ruby: '3.2'
-            gemfile: rails_8_2
 
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.gemfile }}.gemfile
