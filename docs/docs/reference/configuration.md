@@ -22,6 +22,7 @@ end
 | [`slots`](#slots) | `false` | Reactive templates, and the default slot mode |
 | [`dev_server`](#dev-server) | on in development | Whether the Herb dev server starts with Rails |
 | [`dev_server_port`](#dev-server-port) | chosen per project | The port the dev tools connect to |
+| [`sync_herb_config`](#sync-herb-config) | on in development | Whether booting updates `.herb.yml` |
 | [`project_path`](#custom-project-path-for-editor-links) | `Rails.root` | Where editor links point |
 | [`external_template_mode`](#templates-from-gems) | `:fallback` | How templates from gems are compiled |
 | [`instrumentation`](/guides/runtime-instrumentation) | on in development | Per-tag SQL, render time and translation measurements |
@@ -84,6 +85,16 @@ With `slots` on in development, ReActionView starts the Herb dev server inside y
 The port the dev tools connect to. Herb picks one per project, so two applications on the same machine do not collide. Set it when you need a fixed port, for example to forward it out of a container.
 
 **Default**: chosen from the project path in development, unset elsewhere.
+
+## `sync_herb_config` <Badge type="tip" text="^0.7.0" />
+
+Keeps the `.herb.yml` in your `Rails.root` in line with your application. Every time the application boots in development, ReActionView sets `framework` when it is missing and sets `parser.ruby_version` to the Ruby the application runs on. It creates the file if there is none, keeps your comments and other settings, and prints a line when it changes something.
+
+The `version` in the file is not updated. When it is older than the installed Herb, ReActionView prints a reminder to run `bundle exec herb upgrade`.
+
+This works with or without the dev server, and needs a Herb version that has [`herb upgrade`](https://herb-tools.dev/configuration#keeping-the-configuration-in-sync). Set it to `false` if your team develops on different Ruby versions, since every boot would otherwise write a different version.
+
+**Default**: on in development, off everywhere else.
 
 ## Custom project path for editor links <Badge type="info" text="^0.4.0" />
 

@@ -164,6 +164,12 @@ class ReActionView::RailtieTest < Minitest::Spec
     assert_includes names, "websocket"
   end
 
+  test "depends on the gem Herb edits its configuration with" do
+    gemspec = Gem::Specification.load(File.expand_path("../../reactionview.gemspec", __dir__))
+
+    assert_equal 1, gemspec.runtime_dependencies.map(&:name).count("yerba")
+  end
+
   test "loads the dev server without reaching for a gem the bundle is missing" do
     require "herb/dev"
     require "herb/dev/server"
