@@ -69,7 +69,7 @@ GEM
       pretty_please
     dispersion (0.2.0)
       prism
-    drb (2.2.3)
+    drb (2.3.2)
     erb (6.0.7)
     erubi (1.13.1)
     herb (0.12.0)
@@ -94,7 +94,7 @@ GEM
     loofah (2.25.3)
       crass (~> 1.0.2)
       nokogiri (>= 1.19.5)
-    maxitest (7.2.0)
+    maxitest (7.2.1)
       minitest (>= 6.0.0, < 6.2.0)
     mini_portile2 (2.8.9)
     minitest (6.1.0)
