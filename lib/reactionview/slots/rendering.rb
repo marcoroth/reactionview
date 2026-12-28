@@ -7,6 +7,7 @@ module ReActionView
     module Rendering
       BODY_END_TAG = "</body>"
       BLOCK_HEADER = "Herb-Block"
+      SCHEMA_HEADER = "Herb-Schema"
 
       def _normalize_options(options)
         super
@@ -78,7 +79,7 @@ module ReActionView
       end
 
       def merge_schema(rendered, options)
-        return rendered unless request&.headers&.[]("Herb-Schema").present?
+        return rendered unless schema_requested?
 
         entry = entry_point_for(options)
 
@@ -98,6 +99,10 @@ module ReActionView
         logger&.debug { "ReActionView could not build the schema envelope: #{e.class}: #{e.message}" }
 
         rendered
+      end
+
+      def schema_requested?
+        ReActionView.config.development? && request&.headers&.[](SCHEMA_HEADER).present?
       end
 
       def scoped_block_index

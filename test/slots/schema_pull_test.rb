@@ -78,8 +78,8 @@ class ReActionView::Slots::SchemaPullTest < Minitest::Spec
     refute payload.key?("schema")
   end
 
-  it "merges the schema envelope when the request asks for it" do
-    _status, payload = dispatch(headers: { "Herb-Schema" => "1" })
+  it "merges the schema envelope in development when the request asks for it" do
+    _status, payload = ReActionView.config.stub(:development?, true) { dispatch(headers: { "Herb-Schema" => "1" }) }
 
     schema = payload.fetch("schema")
 
@@ -89,9 +89,19 @@ class ReActionView::Slots::SchemaPullTest < Minitest::Spec
     assert_includes schema["static_markup"], "herb-slot:0"
   end
 
+  it "ignores the schema header outside of development" do
+    _status, plain = dispatch
+    status, payload = ReActionView.config.stub(:development?, false) { dispatch(headers: { "Herb-Schema" => "1" }) }
+
+    assert_equal 200, status
+    assert_equal plain, payload
+  end
+
   it "answers the same values either way" do
     _status, plain = dispatch
-    _status, with_schema = dispatch(headers: { "Herb-Schema" => "1" })
+    _status, with_schema = ReActionView.config.stub(:development?, true) { dispatch(headers: { "Herb-Schema" => "1" }) }
+
+    assert with_schema.key?("schema")
 
     assert_equal plain["slots"], with_schema["slots"]
     assert_equal plain["version"], with_schema["version"]
