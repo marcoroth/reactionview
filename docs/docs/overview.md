@@ -35,7 +35,7 @@ The fourth step is letting the server answer. A select that re-sorts a list or a
 The last step is deferring what is slow. An [`<Async>`](https://herb-tools.dev/language/components#async) block leaves its content out of the first response, so the page arrives at once and the slow part follows.
 
 ::: warning Reactive templates are experimental
-State, actions, slots and components need ReActionView `^0.7.0` and Herb `^0.12.0`. Their markup, the payload and the JavaScript API may change between releases. Validation, debug mode and the dev tools do not depend on them.
+State, actions, slots and components need ReActionView `^0.6.0` and Herb `^0.11.0`. Their markup, the payload and the JavaScript API may change between releases. Validation, debug mode and the dev tools do not depend on them.
 :::
 
 ## When ReActionView is not the right fit

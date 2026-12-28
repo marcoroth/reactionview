@@ -167,7 +167,7 @@ direction = <span class="g">herb_state</span>(<span class="str">"order"</span>, 
           <a class="btn btn-secondary" href="/quick-start">Quick Start</a>
         </div>
 
-        <p class="note">Reactive templates are experimental. They need ReActionView <code>^0.7.0</code> and Herb <code>^0.12.0</code>, and their markup, payload and JavaScript API may change between releases.</p>
+        <p class="note">Reactive templates are experimental. They need ReActionView <code>^0.6.0</code> and Herb <code>^0.11.0</code>, and their markup, payload and JavaScript API may change between releases.</p>
       </section>
     </div>
   </div>
