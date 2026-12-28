@@ -156,7 +156,7 @@ direction = <span class="g">herb_state</span>(<span class="str">"order"</span>, 
       <section class="closing">
         <div class="sec-head">
           <h2>Install it in your Rails app.</h2>
-          <p>Two commands, and you are running it. Ruby 3.2 or newer, Rails 7.0 or newer.</p>
+          <p>Two commands, and you are running it. Ruby 3.3 or newer, Rails 7.0 or newer.</p>
         </div>
 
         <pre class="term"><span class="dim">$</span> bundle add reactionview

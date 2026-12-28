@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Reactive views for the HTML+ERB you already have."
   spec.description = "You get what a client-side framework gives you, without adopting one."
   spec.homepage = "https://reactionview.dev"
-  spec.required_ruby_version = ">= 3.2.0"
+  spec.required_ruby_version = ">= 3.3.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/marcoroth/reactionview"
@@ -37,6 +37,6 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "actionview", ">= 7.0"
   spec.add_dependency "cruise", ">= 0.3.0"
-  spec.add_dependency "herb", ">= 0.11.3"
+  spec.add_dependency "herb", ">= 0.12.0"
   spec.add_dependency "websocket", "~> 1.2"
 end

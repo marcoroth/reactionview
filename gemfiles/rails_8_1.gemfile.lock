@@ -1,17 +1,10 @@
-GIT
-  remote: https://github.com/marcoroth/prism.git
-  revision: 4691667e2215831ae855add71d9925c0b871a709
-  ref: 4691667e2215831ae855add71d9925c0b871a709
-  specs:
-    prism (2.1.0)
-
 PATH
   remote: ..
   specs:
     reactionview (0.6.2)
       actionview (>= 7.0)
       cruise (>= 0.3.0)
-      herb (>= 0.11.3)
+      herb (>= 0.12.0)
       websocket (~> 1.2)
 
 GEM
@@ -79,14 +72,14 @@ GEM
     drb (2.2.3)
     erb (6.0.7)
     erubi (1.13.1)
-    herb (0.11.3-aarch64-linux-gnu)
-    herb (0.11.3-aarch64-linux-musl)
-    herb (0.11.3-arm-linux-gnu)
-    herb (0.11.3-arm-linux-musl)
-    herb (0.11.3-arm64-darwin)
-    herb (0.11.3-x86_64-darwin)
-    herb (0.11.3-x86_64-linux-gnu)
-    herb (0.11.3-x86_64-linux-musl)
+    herb (0.12.0-aarch64-linux-gnu)
+    herb (0.12.0-aarch64-linux-musl)
+    herb (0.12.0-arm-linux-gnu)
+    herb (0.12.0-arm-linux-musl)
+    herb (0.12.0-arm64-darwin)
+    herb (0.12.0-x86_64-darwin)
+    herb (0.12.0-x86_64-linux-gnu)
+    herb (0.12.0-x86_64-linux-musl)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     io-console (0.8.2)
@@ -127,6 +120,14 @@ GEM
     pretty_please (0.2.0)
       dispersion (~> 0.2)
     prettyprint (0.2.0)
+    prism (2.3.0-aarch64-linux-gnu)
+    prism (2.3.0-aarch64-linux-musl)
+    prism (2.3.0-arm-linux-gnu)
+    prism (2.3.0-arm-linux-musl)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x86_64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
+    prism (2.3.0-x86_64-linux-musl)
     racc (1.8.1)
     rack (3.2.6)
     rack-session (2.1.2)
@@ -190,11 +191,11 @@ PLATFORMS
 DEPENDENCIES
   actionview (~> 8.1.0)
   appraisal
-  herb (= 0.11.3)
+  herb (= 0.12.0)
   maxitest (~> 6.0)
   minitest-difftastic
   minitest-mock
-  prism!
+  prism (= 2.3.0)
   railties (~> 8.1.0)
   rake (~> 13.0)
   reactionview!
