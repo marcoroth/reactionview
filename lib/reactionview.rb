@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "active_support/deprecation"
+require "action_view"
 
 require_relative "reactionview/version"
 require_relative "reactionview/config"
