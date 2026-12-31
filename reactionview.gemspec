@@ -36,7 +36,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "actionview", ">= 7.0"
-  spec.add_dependency "cruise", ">= 0.3.0"
+  spec.add_dependency "cruise", ">= 0.5.1"
   spec.add_dependency "herb", ">= 0.12.0"
   spec.add_dependency "websocket", "~> 1.2"
 end
