@@ -39,6 +39,35 @@ module ReActionView
       app.deprecators[:reactionview] = ReActionView.deprecator if app.respond_to?(:deprecators)
     end
 
+    initializer "reactionview.herb_config", after: :load_config_initializers do
+      ReActionView::Railtie.sync_herb_config if ReActionView.config.sync_herb_config?
+    end
+
+    def self.sync_herb_config
+      begin
+        require "herb/configuration/sync"
+      rescue LoadError
+        return
+      end
+
+      sync = ::Herb::Configuration::Sync.new(Rails.root.to_s)
+      changes = sync.apply
+
+      if changes.any?
+        ::Herb.reset_configuration!
+
+        settings = changes.map { |change| "#{change.name}: #{change.expected}" }.join(", ")
+
+        warn "[ReActionView] Updated #{sync.path} (#{settings})"
+      end
+
+      hint = sync.version_hint
+
+      warn "[ReActionView] #{sync.path}: #{hint}. Run `#{::Herb::Configuration::Sync::UPGRADE_COMMAND}` to upgrade." if hint
+    rescue ::Herb::Configuration::Sync::Error, SystemCallError => e
+      warn "[ReActionView] Could not sync the Herb configuration: #{e.message}"
+    end
+
     initializer "reactionview.asset_manifest_check" do |app|
       next unless ReActionView.config.development?
 
@@ -113,7 +142,7 @@ module ReActionView
       app.reloader.to_run { watcher.execute_if_updated }
     end
 
-    initializer "reactionview.slots.dev_server", after: :load_config_initializers do |app|
+    initializer "reactionview.slots.dev_server", after: "reactionview.herb_config" do |app|
       next unless ReActionView.config.slots
       next unless ReActionView.config.development?
       next unless ReActionView.config.dev_server_enabled?

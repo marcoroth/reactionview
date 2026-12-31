@@ -74,6 +74,23 @@ class ReActionView::ConfigTest < Minitest::Spec
     refute_predicate config, :dev_server_enabled?
   end
 
+  test "the Herb configuration is synced in development only" do
+    synced = ["development", "test", "production"].select do |env|
+      Rails.stub(:env, ActiveSupport::StringInquirer.new(env)) { ReActionView::Config.new.sync_herb_config? }
+    end
+
+    assert_equal ["development"], synced
+  end
+
+  test "syncing the Herb configuration can be switched off" do
+    config = ReActionView::Config.new
+    config.sync_herb_config = false
+
+    Rails.stub(:env, ActiveSupport::StringInquirer.new("development")) do
+      refute_predicate config, :sync_herb_config?
+    end
+  end
+
   test "project_path defaults to Rails.root" do
     config = ReActionView::Config.new
 

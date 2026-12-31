@@ -16,6 +16,7 @@ module ReActionView
     attr_writer :dev_server
     attr_writer :dev_server_port
     attr_writer :project_path
+    attr_writer :sync_herb_config
     attr_writer :validation_mode
 
     def initialize
@@ -27,6 +28,7 @@ module ReActionView
       @engine = nil
       @project_path = nil
       @slots = false
+      @sync_herb_config = nil
       @instrumentation = nil
     end
 
@@ -69,6 +71,12 @@ module ReActionView
       return @dev_server unless @dev_server.nil?
 
       true
+    end
+
+    def sync_herb_config?
+      return false unless development?
+
+      @sync_herb_config.nil? || @sync_herb_config
     end
 
     def slots=(value)
