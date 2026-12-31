@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    reactionview (0.6.2)
+    reactionview (0.7.0)
       actionview (>= 7.0)
       cruise (>= 0.5.1)
       herb (>= 0.12.0)
