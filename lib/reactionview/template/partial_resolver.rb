@@ -28,18 +28,19 @@ module ReActionView
         @current = nil
       end
 
-      #: (?project_path: untyped, ?view_paths: Array[String]?) -> void
-      def initialize(project_path: nil, view_paths: nil)
-        @project_path = project_path
+      #: (?project_path: untyped, ?editor_path: untyped, ?view_paths: Array[String]?) -> void
+      def initialize(project_path: nil, editor_path: project_path, view_paths: nil)
+        @project_path = project_path&.to_s&.chomp("/")
+        @editor_path = editor_path&.to_s&.chomp("/")
         @view_paths = view_paths
       end
 
       #: (String, ?from: untyped, ?format: String?) -> untyped
       def resolve(name, from: nil, format: nil)
         resolvers.each do |resolver|
-          found = resolver.resolve(name, from: from, format: format)
+          found = resolver.resolve(name, from: local_path(from), format: format)
 
-          return found if found
+          return found.with(identifier: identifier_for(found.path)) if found
         end
 
         nil
@@ -47,17 +48,19 @@ module ReActionView
 
       #: (String, ?from: untyped) -> Array[untyped]
       def candidates(name, from: nil)
-        resolvers.flat_map { |resolver| resolver.candidates(name, from: from) }.uniq
+        resolvers.flat_map { |resolver| resolver.candidates(name, from: local_path(from)) }.uniq
       end
 
       #: (String, ?from: untyped, ?limit: Integer) -> Array[String]
       def similar(name, from: nil, limit: 3)
-        resolvers.flat_map { |resolver| resolver.similar(name, from: from, limit: limit) }.uniq.first(limit)
+        resolvers.flat_map { |resolver| resolver.similar(name, from: local_path(from), limit: limit) }.uniq.first(limit)
       end
 
       #: (untyped) -> String
       def identifier_for(path)
-        resolvers.first.identifier_for(path)
+        root = path.to_s.start_with?("#{project_path}/") ? project_path : editor_path
+
+        ::Herb::Analysis::PartialResolver.new(root, view_root: false).identifier_for(path)
       end
 
       private
@@ -81,9 +84,21 @@ module ReActionView
         paths.empty? ? [nil] : paths
       end
 
-      #: () -> untyped
+      #: (untyped) -> untyped
+      def local_path(from)
+        return from unless from.to_s.start_with?("#{editor_path}/")
+
+        File.join(project_path, from.to_s.delete_prefix("#{editor_path}/"))
+      end
+
+      #: () -> String
       def project_path
-        @project_path ||= ::ReActionView.config.project_path
+        @project_path ||= ::Rails.root.to_s
+      end
+
+      #: () -> String
+      def editor_path
+        @editor_path ||= ::ReActionView.config.project_path.to_s.chomp("/")
       end
     end
   end

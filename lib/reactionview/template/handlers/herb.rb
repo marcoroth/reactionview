@@ -235,7 +235,7 @@ module ReActionView
 
           return template_path if project_path == rails_root
 
-          template_path.to_s.sub(rails_root, project_path)
+          template_path.to_s.sub(%r{\A#{Regexp.escape(rails_root)}(?=/)}) { project_path }
         end
 
         def editor_meta_tag

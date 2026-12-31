@@ -115,4 +115,16 @@ class ReActionView::ProjectPathTest < Minitest::Spec
       )
     end
   end
+
+  test "editor path is left alone for templates outside Rails.root" do
+    ReActionView.config.project_path = HOST_PATH
+
+    handler = ReActionView::Template::Handlers::Herb.new
+
+    Rails.stub(:root, Pathname.new(RAILS_ROOT)) do
+      ["/usr/local/bundle/gems/widgets/app/views/widgets/_panel.html.erb", "/application/show.html.erb"].each do |path|
+        assert_equal path, handler.send(:translate_path_for_editor, path)
+      end
+    end
+  end
 end
