@@ -22,7 +22,7 @@ end
 | [`slots`](#slots) | `false` | Reactive templates, and the default slot mode |
 | [`dev_server`](#dev-server) | on in development | Whether the Herb dev server starts with Rails |
 | [`dev_server_port`](#dev-server-port) | chosen per project | The port the dev tools connect to |
-| [`project_path`](#custom-project-path-for-editor-links) | `Rails.root` | Where editor links point |
+| [`editor_project_path`](#custom-project-path-for-editor-links) | `Rails.root` | Where editor links point |
 | [`external_template_mode`](#templates-from-gems) | `:fallback` | How templates from gems are compiled |
 | [`instrumentation`](/guides/runtime-instrumentation) | on in development | Per-tag SQL, render time and translation measurements |
 | [`engine.visitors`](#compile-visitors) | empty | Extra visitors for every compile |
@@ -87,16 +87,16 @@ The port the dev tools connect to. Herb picks one per project, so two applicatio
 
 ## Custom project path for editor links <Badge type="info" text="^0.4.0" />
 
-When your app runs somewhere other than where its files live, such as a Docker bind mount, a devcontainer, or a VM, the paths Rails sees aren't paths your editor can open. `config.project_path` says where `Rails.root` is mounted on the machine running your editor, and rewrites "open in editor" links to match:
+When your app runs somewhere other than where its files live, such as a Docker bind mount, a devcontainer, or a VM, the paths Rails sees aren't paths your editor can open. `config.editor_project_path` says where `Rails.root` is mounted on the machine running your editor, and rewrites "open in editor" links to match:
 
 :::code-group
 ```ruby [config/initializers/reactionview.rb]
 ReActionView.configure do |config|
   # Where Rails.root is mounted on the machine running your editor
-  config.project_path = "/Users/you/myapp"
+  config.editor_project_path = "/Users/you/myapp"
 
   # Or take it from the environment
-  # config.project_path = ENV.fetch("PROJECT_PATH", Rails.root.to_s)
+  # config.editor_project_path = ENV.fetch("EDITOR_PROJECT_PATH", Rails.root.to_s)
 end
 ```
 :::
@@ -106,7 +106,13 @@ With `Rails.root` at `/app` inside the container, a template at `/app/app/views/
 **Default**: `Rails.root.to_s`
 
 ::: info Only editor links are affected
-Local template detection and the `herb-project-path` meta tag stay on `Rails.root`. The meta tag is compared against the path the `herb dev` server reports, so overriding it would make the dev tools treat the page as a different project and ignore it.
+The path only has to exist on the machine running your editor. Everything that reads files stays on `Rails.root`, including the Herb dev server, slot dependency tracking, partial resolution, and local template detection.
+
+The `herb-project-path` meta tag stays on `Rails.root` too. It is compared against the path the `herb dev` server reports, so overriding it would make the dev tools treat the page as a different project and ignore it.
+:::
+
+::: warning Renamed from `project_path`
+This option used to be called `config.project_path`. That name still works and prints a deprecation warning. Earlier versions also used it as the root for the dev server and slot dependencies, so a host path that didn't exist inside the container could stop the dev server from booting.
 :::
 
 ## Templates from gems <Badge type="info" text="^0.4.0" />

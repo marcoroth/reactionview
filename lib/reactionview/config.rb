@@ -15,7 +15,7 @@ module ReActionView
 
     attr_writer :dev_server
     attr_writer :dev_server_port
-    attr_writer :project_path
+    attr_writer :editor_project_path
     attr_writer :validation_mode
 
     def initialize
@@ -25,7 +25,7 @@ module ReActionView
       @dev_server_port = nil
       @external_template_mode = nil
       @engine = nil
-      @project_path = nil
+      @editor_project_path = nil
       @slots = false
       @instrumentation = nil
     end
@@ -101,8 +101,20 @@ module ReActionView
       @external_template_mode = mode
     end
 
+    def editor_project_path
+      @editor_project_path || Rails.root.to_s
+    end
+
     def project_path
-      @project_path || Rails.root.to_s
+      ReActionView.deprecator.warn("`config.project_path` is deprecated. Read `config.editor_project_path` instead.")
+
+      editor_project_path
+    end
+
+    def project_path=(path)
+      ReActionView.deprecator.warn("`config.project_path=` is deprecated. Set `config.editor_project_path=` instead.")
+
+      self.editor_project_path = path
     end
 
     def validation_mode

@@ -83,7 +83,7 @@ module ReActionView
 
       #: () -> untyped
       def project_path
-        @project_path ||= ::ReActionView.config.project_path
+        @project_path ||= Rails.root.to_s
       end
     end
   end

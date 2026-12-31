@@ -10,7 +10,7 @@ module ReActionView
     #
     class DevCompiler
       def call(source, relative_path)
-        absolute = File.expand_path(relative_path, ReActionView.config.project_path)
+        absolute = File.expand_path(relative_path, Rails.root.to_s)
 
         result = Rails.application.executor.wrap do
           ReActionView::Template::Handlers::Herb.compile_for_schema(source, absolute)

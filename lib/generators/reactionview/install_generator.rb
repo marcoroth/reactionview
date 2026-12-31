@@ -23,8 +23,9 @@ module ReActionView
             # Enable debug mode in development (adds debug attributes to HTML)
             config.debug_mode = Rails.env.development?
 
-            # Path used for editor "open in editor" links (optional, defaults to Rails.root)
-            # config.project_path = ENV.fetch('PROJECT_PATH', Rails.root.to_s)
+            # Where Rails.root lives on the machine running your editor, for "open in editor" links
+            # when the app runs in Docker or a VM (optional, defaults to Rails.root)
+            # config.editor_project_path = ENV.fetch('EDITOR_PROJECT_PATH', Rails.root.to_s)
 
             # Validation mode (:raise, :overlay, or :none) — defaults to :raise in test, :overlay otherwise
             # config.validation_mode = :overlay

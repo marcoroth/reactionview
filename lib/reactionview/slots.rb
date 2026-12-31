@@ -8,7 +8,7 @@ module ReActionView
 
     #: () -> untyped
     def self.dependencies
-      root = ReActionView.config.project_path
+      root = Rails.root.to_s
 
       @dependencies = nil if @root != root
       @root = root

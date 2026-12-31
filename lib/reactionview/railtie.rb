@@ -133,7 +133,7 @@ module ReActionView
 
     def self.boot_dev_server(view_paths: nil)
       embedded = ::Herb::Dev.boot(
-        ReActionView.config.project_path,
+        Rails.root.to_s,
         watch_paths: view_paths,
         logger: ->(message) { Rails.logger.info("[Herb Dev Server] #{message}") }
       )
